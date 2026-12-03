@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELFACYEL MUSIC — Official Website &amp; Label Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark">EM</span>
+        <div>
+          <div class="brand-title">ELFACYEL MUSIC</div>
+          <div class="brand-sub" data-i18n="tagline">From Algeria to the World 🇩🇿🌍</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" data-i18n="nav_home">الرئيسية</a>
+        <a href="#artists" data-i18n="nav_artists">الفنانون</a>
+        <a href="#releases" data-i18n="nav_releases">الإصدارات</a>
+        <a href="#archive" data-i18n="nav_archive">أرشيف الماستر</a>
+        <a href="#dashboard" data-i18n="nav_dashboard">لوحة الإدارة</a>
+        <a href="#rights" data-i18n="nav_rights">الحقوق</a>
+        <a href="#contact" data-i18n="nav_contact">التواصل</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ar">AR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 — الصفحة الرئيسية -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">01 · OFFICIAL INDEPENDENT LABEL · 2026</div>
+          <h1 class="hero-title">ELFACYEL MUSIC</h1>
+          <p class="hero-slogan">Your Music. Your Masters. Your Independence. 🖤</p>
+          <p class="hero-desc" data-i18n="hero_desc">
+            علامة موسيقية جزائرية مستقلة تأسست لتقديم إنتاج فني وصوتي حر دون اشتراكات شهرية أو قيود وسطاء، من الجزائر إلى العالم.
+          </p>
+          <div class="hero-actions">
+            <a href="#releases" class="btn btn-primary" data-i18n="cta_releases">استكشف الإصدارات</a>
+            <a href="#dashboard" class="btn btn-secondary" data-i18n="cta_dashboard">فتح لوحة الإدارة</a>
+          </div>
+          <div class="meta-pills">
+            <span class="pill">0$ / Month</span>
+            <span class="pill">100% Master Ownership</span>
+            <span class="pill">AR · EN · FR</span>
+          </div>
+        </div>
+
+        <aside class="panel featured-card">
+          <div class="panel-tag" data-i18n="latest_label">أحدث الإصدارات المسجلة</div>
+          <div id="latestReleasesList" class="mini-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 — ARTISTS -->
+    <section id="artists" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 data-i18n="sec_artists">ARTISTS — ELFACYEL</h2>
+        </div>
+
+        <div class="panel artist-card">
+          <div class="artist-header">
+            <div>
+              <h3>ELFACYEL</h3>
+              <p class="muted" data-i18n="artist_role">فنان، كاتب، ومنتج موسيقي مستقل — مؤسس ELFACYEL MUSIC</p>
+            </div>
+            <span class="badge">Lead Artist</span>
+          </div>
+
+          <p id="artistBioText" class="bio-text"></p>
+
+          <div class="artist-grid">
+            <div>
+              <h4 data-i18n="artist_discography_title">الكتالوج الحالي</h4>
+              <ul id="artistDiscography" class="clean-list"></ul>
+            </div>
+            <div>
+              <h4 data-i18n="artist_links_title">المنصات والقنوات الرسمية</h4>
+              <div class="social-chips">
+                <a href="https://www.youtube.com/@facyelmusic" target="_blank" rel="noopener noreferrer">YouTube @facyelmusic</a>
+                <a href="https://open.spotify.com/artist/1htkZHdf4Ngp0s5e5VTtYA" target="_blank" rel="noopener noreferrer">Spotify ELFACYEL</a>
+                <a href="https://www.instagram.com/el_facyel/" target="_blank" rel="noopener noreferrer">Instagram @el_facyel</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Catalog</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — RELEASES -->
+    <section id="releases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 data-i18n="sec_releases">RELEASES</h2>
+        </div>
+
+        <div class="toolbar">
+          <input id="releaseSearch" type="search" class="input" placeholder="ابحث باسم الأغنية أو الحالة أو الكود..." />
+          <select id="statusFilter" class="input select">
+            <option value="ALL">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Released">Released</option>
+            <option value="Review / Rejected">Review / Rejected</option>
+          </select>
+        </div>
+
+        <div id="releasesGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 — MASTER ARCHIVE -->
+    <section id="archive" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 data-i18n="sec_archive">MASTER ARCHIVE</h2>
+        </div>
+        <p class="section-note" data-i18n="archive_note">
+          سجل أرشيفي مرجعي لتتبع ملفات WAV الأصلية، الأغلفة (3000×3000 JPG)، الكلمات الكاملة، البيانات الوصفية، وسجلات الملكية والإنتاج.
+        </p>
+        <div id="archiveGrid" class="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- 05 — LABEL DASHBOARD -->
+    <section id="dashboard" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 data-i18n="sec_dashboard">LABEL DASHBOARD</h2>
+        </div>
+
+        <div class="dashboard-layout">
+          <form id="releaseForm" class="panel form-panel">
+            <h3 data-i18n="add_release_title">إضافة / تحديث إصدار في الكتالوج</h3>
+
+            <label class="field">
+              <span>Song Title</span>
+              <input id="fTitle" type="text" class="input" required placeholder="مثال: كحل قطران" />
+            </label>
+
+            <div class="two-col">
+              <label class="field">
+                <span>Artist</span>
+                <input id="fArtist" type="text" class="input" value="ELFACYEL" required />
+              </label>
+              <label class="field">
+                <span>Release Date</span>
+                <input id="fDate" type="date" class="input" required />
+              </label>
+            </div>
+
+            <div class="two-col">
+              <label class="field">
+                <span>Genre</span>
+                <input id="fGenre" type="text" class="input" value="Rai Drill / Melodic Rap" />
+              </label>
+              <label class="field">
+                <span>Status</span>
+                <select id="fStatus" class="input select">
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Released">Released</option>
+                  <option value="Review / Rejected">Review / Rejected</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="two-col">
+              <label class="field">
+                <span>ISRC</span>
+                <input id="fIsrc" type="text" class="input" placeholder="Pending / DZ-XXX-26-XXXXX" />
+              </label>
+              <label class="field">
+                <span>UPC</span>
+                <input id="fUpc" type="text" class="input" placeholder="Pending / 0000000000000" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Cover Artwork URL / Path (3000×3000)</span>
+              <input id="fCover" type="text" class="input" placeholder="assets/covers/kohl-qatrane.jpg" />
+            </label>
+
+            <label class="field">
+              <span>Original WAV Master Path / Ref</span>
+              <input id="fWav" type="text" class="input" placeholder="masters/kohl-qatrane-24bit.wav" />
+            </label>
+
+            <div class="two-col">
+              <label class="field">
+                <span>Streaming Link</span>
+                <input id="fStream" type="url" class="input" placeholder="https://..." />
+              </label>
+              <label class="field">
+                <span>Official Music Video Link</span>
+                <input id="fVideo" type="url" class="input" placeholder="https://youtube.com/..." />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Lyrics / Production Notes</span>
+              <textarea id="fNotes" rows="3" class="input" placeholder="كلمات الأغنية أو ملاحظات الإنتاج والماستر..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="save_release_btn">حفظ الإصدار</button>
+              <button type="button" id="clearFormBtn" class="btn btn-ghost">تفريغ الحقول</button>
+            </div>
+          </form>
+
+          <div class="panel backup-panel">
+            <h3 data-i18n="backup_title">إدارة النسخ الاحتياطي والبيانات</h3>
+            <p class="muted" data-i18n="backup_desc">
+              يتم حفظ بياناتك تلقائياً في المتصفح ويمكنك تصديرها كملف JSON احتياطي في أي وقت أو استيرادها على جهاز آخر.
+            </p>
+
+            <div class="stack-actions">
+              <button type="button" id="exportJsonBtn" class="btn btn-secondary">تصدير نسخة احتياطية (JSON)</button>
+              <label class="btn btn-ghost file-label">
+                استيراد ملف JSON
+                <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+              </label>
+              <button type="button" id="resetDemoBtn" class="btn btn-danger-outline">استعادة البيانات الافتراضية</button>
+            </div>
+
+            <div class="stats-box">
+              <div><strong id="statTotal">0</strong><span>إجمالي الإصدارات</span></div>
+              <div><strong id="statScheduled">0</strong><span>مجدولة</span></div>
+              <div><strong id="statReleased">0</strong><span>منشورة</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — RIGHTS & OWNERSHIP -->
+    <section id="rights" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2 data-i18n="sec_rights">RIGHTS &amp; OWNERSHIP</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Master &amp; Copyright Notice</h3>
+            <p>℗ &amp; © 2026 ELFACYEL MUSIC. All Rights Reserved.</p>
+            <p class="muted">جميع حقوق الماستر الصوتي، الكلمات الأصلية، التوزيع الموسيقي، والهوية البصرية محفوظة لصالح ELFACYEL / ELFACYEL MUSIC.</p>
+          </div>
+          <div class="panel">
+            <h3>Independence &amp; Licensing</h3>
+            <p class="muted">إدارة مستقلة كاملة للكتالوج والأرشيف والتراخيص دون اشتراكات شهرية إلزامية أو نقل قسري للملكية الفكرية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2 data-i18n="sec_contact">CONTACT</h2>
+        </div>
+
+        <div class="panel contact-grid">
+          <div>
+            <h4>Official Label Email</h4>
+            <p><a href="mailto:8facyel4@gmail.com">8facyel4@gmail.com</a></p>
+          </div>
+          <div>
+            <h4>Distribution &amp; Label Inquiries</h4>
+            <p class="muted">Distribution Partnerships · Artist Submissions · Business Inquiries</p>
+          </div>
+          <div>
+            <h4>Base</h4>
+            <p class="muted">Algeria 🇩🇿 — Independent Label Operations</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ELFACYEL MUSIC</strong> — Independent Algerian Music Label.
+      </div>
+      <div>Your Music. Your Masters. Your Independence. · © 2026 ELFACYEL MUSIC. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+              </html>
+      
